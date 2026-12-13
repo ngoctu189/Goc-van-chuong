@@ -79,9 +79,6 @@ a{color:#74618a}
   <button type="button" id="heroNew">✍ Bắt đầu viết</button> <button type="button" id="share">Chia sẻ trang</button> <span id="shareStatus" aria-live="polite"></span>
  </div>
 </header>
-<nav><div class="navinner">
- <a href="#chude">Hành trình của tôi</a><a href="#tuvung">Từ vựng</a><a href="#ghichu">Bài tập</a>
-</div></nav>
 <main>
 <section id="chude">
  <div class="kicker">Nhật ký của riêng bạn</div><h2 id="hello">Hành trình viết của bạn</h2>
@@ -117,45 +114,9 @@ a{color:#74618a}
  </div>
 </section>
 
-<section id="tuvung">
- <div class="kicker">Sổ tay từ ngữ</div><h2>Từ vựng ngày hôm nay</h2>
- <div class="card">
-  <table><thead><tr><th>Từ / cụm từ</th><th>Sắc thái và cách dùng</th></tr></thead><tbody>
-   <tr><td class="word">Oi ả</td><td>Nóng bức, ngột ngạt; thường miêu tả thời tiết.</td></tr>
-   <tr><td class="word">Han hắt</td><td>Gợi cảm giác lạnh lẽo, thiếu hơi ấm.</td></tr>
-   <tr><td class="word">Nôn nao</td><td>Bồn chồn, háo hức mong chờ.</td></tr>
-   <tr><td class="word">Ngóng đợi</td><td>Mong chờ một điều đang đến.</td></tr>
-   <tr><td class="word">Chộn rộn</td><td>Tâm trạng xao động, háo hức.</td></tr>
-   <tr><td class="word">Chùng xuống</td><td>Cảm xúc trở nên trầm lắng.</td></tr>
-   <tr><td class="word">Hụt hẫng</td><td>Cảm giác thiếu vắng điều mình kỳ vọng.</td></tr>
-   <tr><td class="word">Khoảng lặng</td><td>Khoảng thời gian tĩnh tại để nghỉ ngơi hoặc suy ngẫm.</td></tr>
-   <tr><td class="word">Thường nhật</td><td>Những điều diễn ra hằng ngày.</td></tr>
-   <tr><td class="word">Bộn bề</td><td>Nhiều lo toan, công việc và suy nghĩ đan xen.</td></tr>
-  </tbody></table>
-  <h3 style="margin-top:22px">Cách kết hợp từ đáng lưu lại</h3>
-  <p class="sample">Nôn nao đón đợi mùa xuân · Nhịp sống thường nhật · Những bộn bề chưa kịp khép lại · Một khoảng lặng giữa dòng đời hối hả · Cảm giác háo hức dần nhường chỗ cho sự bình lặng.</p>
- </div>
-</section>
-
-<section id="ghichu">
- <div class="kicker">Lưu lại tiến trình</div><h2>Bài tập luyện diễn đạt</h2>
- <div class="card">
-  <h3>Bài tập · Tự viết</h3>
-  <p>Diễn đạt bằng một câu: “Đôi khi, tôi chỉ muốn tạm gác lại công việc, không phải suy nghĩ về bất cứ điều gì và dành thời gian sống cho chính mình.”</p>
-  <p class="note">Yêu cầu: Không dùng cụm “tạm gác lại”; viết tự nhiên, không cần hoa mỹ.</p>
-  <textarea id="practice" placeholder="Viết câu của bạn tại đây..."></textarea>
-  <div class="actions"><button type="button" id="fixPractice">✨ Sửa &amp; gợi ý diễn đạt</button><button class="secondary" onclick="saveNote()">Lưu bài tập trên thiết bị</button><button class="secondary" onclick="window.print()">In / lưu PDF</button><span id="status" class="saved" aria-live="polite"></span></div>
-  <p class="note">Bài tập được lưu trong bộ nhớ trình duyệt trên thiết bị này. Nếu mở bằng trình duyệt khác hoặc xóa dữ liệu trang web, nội dung có thể không còn.</p>
-  <p class="saved" id="practiceStatus" aria-live="polite"></p>
-  <div id="practiceResult"></div>
- </div>
-</section>
 </main>
 <footer>“Viết một câu thật đúng với điều mình muốn nói. Sau đó, cùng tìm cách làm cho nó đẹp hơn.”<br>Góc Văn Chương · Nhật ký luyện viết</footer>
 <script>
-const field=document.getElementById('practice'),status=document.getElementById('status');
-try{field.value=localStorage.getItem('goc-van-chuong-bai-tap-02')||'';}catch(e){}
-function saveNote(){try{localStorage.setItem('goc-van-chuong-bai-tap-02',field.value);status.textContent='Đã lưu bài tập.';}catch(e){status.textContent='Trình duyệt không hỗ trợ lưu tự động.';}}
 
 /* ===== Chủ đề của tôi & tự động sửa bài ===== */
 const $=id=>document.getElementById(id);
@@ -309,12 +270,6 @@ $('copyTopic').onclick=async()=>{
  try{await navigator.clipboard.writeText(prompt);$('topicStatus').textContent='Đã sao chép. Dán vào Claude, Gemini hoặc ChatGPT để được sửa.'}
  catch(e){window.prompt('Sao chép nội dung sau:',prompt)}
 };
-$('fixPractice').onclick=()=>{
- const text=field.value.trim();
- correct($('fixPractice'),$('practiceStatus'),'Bài tập diễn đạt một câu',
-  'Diễn đạt lại câu “Đôi khi, tôi chỉ muốn tạm gác lại công việc, không phải suy nghĩ về bất cứ điều gì và dành thời gian sống cho chính mình.” Không dùng cụm “tạm gác lại”, viết tự nhiên.',
-  text,r=>{saveNote();renderResult($('practiceResult'),text,r)});
-};
 $('apiKey').value=apiKey;
 $('saveKey').onclick=()=>{apiKey=$('apiKey').value.trim();$('keyStatus').textContent=!apiKey?'Bạn chưa dán khóa.':write(API_KEY,apiKey)?'Đã lưu khóa.':'Chỉ dùng được đến khi đóng trang.'};
 $('clearKey').onclick=()=>{apiKey='';$('apiKey').value='';write(API_KEY,null);$('keyStatus').textContent='Đã xóa khóa.'};
@@ -345,7 +300,7 @@ $('share').onclick=async()=>{
 
 $('backup').onclick=()=>{
  keep();
- const data={app:'goc-van-chuong',name:$('penName').value,days,practice:field.value,topics};
+ const data={app:'goc-van-chuong',name:$('penName').value,days,topics};
  const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));
  a.download='nhat-ky-goc-van-chuong-'+today()+'.json';document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
@@ -369,7 +324,6 @@ $('restoreFile').onchange=async()=>{
   topics=topics.concat(added);
   days=[...new Set(days.concat(list(d.days).filter(x=>typeof x==='string')))];write(DAYS_KEY,JSON.stringify(days));
   if(!$('penName').value&&str(d.name)){$('penName').value=d.name;write(NAME_KEY,d.name);greet()}
-  if(!field.value&&str(d.practice)){field.value=d.practice;saveNote()}
   const saved=saveTopics();openTopic(added.length?added[added.length-1].id:current);
   $('backupStatus').textContent=saved?'Đã khôi phục thêm '+added.length+' bài.':'Trình duyệt không cho lưu.';
  }catch(e){$('backupStatus').textContent='Tệp này không phải bản sao lưu của Góc Văn Chương.'}
